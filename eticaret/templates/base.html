@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BZR Muadil Market{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="{% url 'ana_sayfa' %}" class="logo">
+            <img src="{% static 'img/logo.png' %}" alt="Logo">
+            BZR Market
+        </a>
+        
+        <div class="nav-links">
+            {% if user.is_staff %}
+                <a href="{% url 'urun_ekle' %}" class="btn-accent">
+                    <span style="font-size: 1.2em;">+</span> Ürün Ekle
+                </a>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'sepet_detay' %}">🛒 Sepetim</a>
+                <a href="{% url 'profil' %}">👤 {{ user.username }}</a>
+                <form action="{% url 'cikis' %}" method="POST" class="logout-form">
+                    {% csrf_token %}
+                    <button class="logout-btn">Çıkış</button>
+                </form>
+            {% else %}
+                <a href="{% url 'giris' %}">Giriş Yap</a>
+                <a href="{% url 'kayit_ol' %}" class="btn-primary">Kayıt Ol</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+        <li class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}">
+            {{ message }}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>© 2026 BZR Muadil Market | İsrail Menşeli Ürün Yok &nbsp;•&nbsp; Her Zaman En Uygun Fiyat</p>
+    </footer>
+
+    <!-- Auto-hide messages after 5 seconds -->
+    <script>
+        setTimeout(function() {
+            var messages = document.querySelectorAll('.messages .alert');
+            messages.forEach(function(msg) {
+                msg.style.transition = 'opacity 0.5s';
+                msg.style.opacity = '0';
+                setTimeout(() => msg.remove(), 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

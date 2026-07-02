@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ urun.isim }} - Detaylar{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="glass-panel" style="max-width: 1000px; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; margin-top: 40px;">
+        <div style="flex: 1; min-width: 300px;">
+            <img src="https://picsum.photos/700/700?random={{ urun.id }}" alt="{{ urun.isim }}" style="width: 100%; border-radius: 20px; box-shadow: var(--shadow-md);">
+        </div>
+        <div style="flex: 1; min-width: 300px; display: flex; flex-direction: column; justify-content: center;">
+            <div class="product-category" style="font-size: 16px; margin-bottom: 10px;">{{ urun.kategori.isim }}</div>
+            <h1 style="color: var(--primary-dark); font-size: 40px; margin-bottom: 20px; line-height: 1.2;">{{ urun.isim }}</h1>
+            <div style="font-size: 36px; font-weight: 700; color: var(--accent-color); margin-bottom: 30px;">{{ urun.fiyat }} ₺</div>
+            
+            <h3 style="margin-bottom: 10px; color: var(--text-main);">Ürün Açıklaması</h3>
+            <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 40px; font-size: 17px;">
+                {{ urun.aciklama }}
+            </p>
+
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <form action="{% url 'sepete_ekle' urun.id %}" method="POST" style="margin: 0;">
+                    {% csrf_token %}
+                    <button class="btn-primary" style="padding: 15px 30px; font-size: 18px;">🛒 Sepete Ekle</button>
+                </form>
+                <a href="{% url 'ana_sayfa' %}" class="btn-accent" style="background: var(--text-muted); padding: 15px 30px; font-size: 18px;">⬅ Geri Dön</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

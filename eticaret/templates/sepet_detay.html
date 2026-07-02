@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Sepetim{% endblock %}
+
+{% block content %}
+<div class="container auth-container">
+    <div class="glass-panel" style="max-width: 800px;">
+        <h1>Sepetiniz</h1>
+        
+        {% if sepet_urunleri %}
+            <div style="margin-top: 30px;">
+                {% for kalem in sepet_urunleri %}
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid #edf2f7;">
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <img src="https://picsum.photos/100/100?random={{ kalem.urun.id }}" alt="{{ kalem.urun.isim }}" style="width: 80px; height: 80px; border-radius: 12px; object-fit: cover;">
+                        <div>
+                            <h3 style="color: var(--primary-dark); margin-bottom: 5px;">{{ kalem.urun.isim }}</h3>
+                            <div style="color: var(--text-muted);">{{ kalem.adet }} Adet x {{ kalem.urun.fiyat }} ₺</div>
+                        </div>
+                    </div>
+                    <div style="font-size: 20px; font-weight: bold; color: var(--accent-color);">
+                        {{ kalem.urun.fiyat }} ₺ (Birim)
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div style="margin-top: 40px; text-align: right;">
+                <div style="font-size: 24px; color: var(--text-main); margin-bottom: 20px;">
+                    Toplam Tutar: <span style="font-size: 32px; font-weight: bold; color: var(--primary-color);">{{ toplam_tutar }} ₺</span>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 15px;">
+                    <a href="{% url 'ana_sayfa' %}" class="btn-primary" style="background: var(--text-muted);">Alışverişe Devam Et</a>
+                    <a href="{% url 'teslimat' %}" class="btn-accent" style="padding: 15px 30px; font-size: 18px;">Siparişi Tamamla ➡</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="text-center mt-4 mb-4">
+                <p style="font-size: 20px; color: var(--text-muted); margin-bottom: 20px;">Sepetinizde ürün bulunmamaktadır.</p>
+                <a href="{% url 'ana_sayfa' %}" class="btn-primary">Alışverişe Başla</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

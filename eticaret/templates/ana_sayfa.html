@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero">
+    <h1>Gerçek Muadil, Gerçek Tasarruf</h1>
+    <p>İsrail menşeli ürün yok. Kaliteli ürünler, her zaman piyasanın en uygun fiyatıyla.</p>
+    <div style="display: flex; gap: 15px; margin-top: 25px; flex-wrap: wrap; justify-content: center;">
+        <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); padding: 12px 24px; border-radius: 50px; font-weight: 600; font-size: 15px;">✅ İsrail Menşeli Ürün Yok</div>
+        <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); padding: 12px 24px; border-radius: 50px; font-weight: 600; font-size: 15px;">💰 Her Zaman En Uygun Fiyat</div>
+        <div style="background: rgba(255,255,255,0.15); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.3); padding: 12px 24px; border-radius: 50px; font-weight: 600; font-size: 15px;">🇹🇷 Yerli & Güvenilir</div>
+    </div>
+</section>
+
+<div class="container">
+    <h2 class="section-title">Ürünlerimiz</h2>
+
+    <div class="products-grid">
+        {% for urun in urunler %}
+        <div class="product-card">
+            <img src="https://picsum.photos/400/300?random={{ urun.id }}" alt="{{ urun.isim }}">
+            <div class="product-info">
+                <div class="product-category">{{ urun.kategori.isim }}</div>
+                <div class="product-name">{{ urun.isim }}</div>
+                <div class="product-price">{{ urun.fiyat }} ₺</div>
+                <div style="display: flex; gap: 10px; margin-top: auto;">
+                    <a href="{% url 'urun_detay' urun.id %}" class="btn-primary" style="flex: 1; padding: 10px; font-size: 14px; text-align: center;">🔍 İncele</a>
+                    <form action="{% url 'sepete_ekle' urun.id %}" method="POST" style="flex: 1; margin: 0; display: flex;">
+                        {% csrf_token %}
+                        <button class="btn-accent" style="width: 100%; padding: 10px; font-size: 14px; border: none; cursor: pointer;">🛒 Ekle</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center w-100">Henüz ürün bulunmamaktadır.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

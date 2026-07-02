@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Profilim{% endblock %}
+
+{% block content %}
+<div class="container" style="margin-top: 40px;">
+    <div style="display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;">
+        
+        <!-- Sol: Profil Bilgileri -->
+        <div class="glass-panel" style="flex: 1; min-width: 300px; max-width: 400px; align-self: flex-start;">
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="font-size: 60px; background: var(--bg-color); width: 100px; height: 100px; line-height: 100px; border-radius: 50%; margin: 0 auto 15px auto; box-shadow: var(--shadow-sm);">👤</div>
+                <h2 style="color: var(--primary-dark);">{{ user.username }}</h2>
+                <p style="color: var(--text-muted);">{{ user.email }}</p>
+            </div>
+            
+            <div style="margin-bottom: 30px;">
+                <p><strong>Ad:</strong> {{ user.first_name }}</p>
+                <p><strong>Soyad:</strong> {{ user.last_name }}</p>
+                <p><strong>Telefon:</strong> {{ profil.telefon }}</p>
+                <p><strong>Doğum Tarihi:</strong> {{ profil.dogum_tarihi }}</p>
+            </div>
+            
+            <a href="{% url 'profil_guncelle' %}" class="btn-primary w-100 text-center">Profili Güncelle ⚙</a>
+        </div>
+        
+        <!-- Sağ: Adresler -->
+        <div class="glass-panel" style="flex: 2; min-width: 300px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary-dark);">Kayıtlı Adreslerim</h2>
+                <a href="{% url 'adres_ekle' %}" class="btn-accent" style="padding: 8px 15px; font-size: 14px;">+ Yeni Adres</a>
+            </div>
+            
+            {% if adresler %}
+                <div style="display: grid; gap: 15px;">
+                    {% for adres in adresler %}
+                    <div style="background: var(--bg-color); padding: 20px; border-radius: 12px; border-left: 5px solid var(--primary-color);">
+                        <h4 style="margin-bottom: 10px; color: var(--primary-dark);">{{ adres.baslik }}</h4>
+                        <p style="color: var(--text-muted); font-size: 15px; line-height: 1.5;">{{ adres.acik_adres }}</p>
+                        <p style="color: var(--text-muted); font-size: 14px; margin-top: 10px;">{{ adres.sehir }} / {{ adres.ilce }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p style="color: var(--text-muted); text-align: center; padding: 30px; background: var(--bg-color); border-radius: 10px;">Henüz kayıtlı bir adresiniz bulunmamaktadır.</p>
+            {% endif %}
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

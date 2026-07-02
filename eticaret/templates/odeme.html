@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Ödeme Yap{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="glass-panel" style="max-width: 500px; text-align: center;">
+        <div style="font-size: 60px; margin-bottom: 20px;">💳</div>
+        <h1>Ödeme Simülasyonu</h1>
+        <p class="subtitle" style="margin-bottom: 40px;">Sipariş Numaranız: <strong>#{{ siparis.id }}</strong><br>
+        Seçilen Kargo: <strong>{{ siparis.kargo_firmasi }}</strong></p>
+        
+        <div style="background: #f8fafc; padding: 25px; border-radius: 15px; margin-bottom: 30px; border: 1px dashed #cbd5e0;">
+            <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 10px;">Test ortamındasınız. Kredi kartı bilgisi gerekmez.</p>
+            <form method="POST">
+                {% csrf_token %}
+                <button type="submit" class="btn-accent w-100" style="padding: 15px; font-size: 18px;">Ödemeyi Tamamla ✅</button>
+            </form>
+        </div>
+        
+        <a href="{% url 'ana_sayfa' %}" style="color: var(--text-muted); font-weight: 600; text-decoration: none;">İptal Et ve Ana Sayfaya Dön</a>
+    </div>
+</div>
+{% endblock %}

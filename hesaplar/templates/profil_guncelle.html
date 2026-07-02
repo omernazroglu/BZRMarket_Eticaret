@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Profili Güncelle{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="glass-panel" style="max-width: 600px;">
+        <h1>Profili Güncelle</h1>
+        <p class="subtitle">Kişisel bilgilerinizi güncelleyin.</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <h3 style="margin-bottom: 15px; color: var(--primary-color);">Kullanıcı Bilgileri</h3>
+            {{ k_form.as_p }}
+            
+            <hr style="border: 0; border-top: 1px solid #edf2f7; margin: 20px 0;">
+            
+            <h3 style="margin-bottom: 15px; color: var(--primary-color);">Ek Bilgiler</h3>
+            {{ p_form.as_p }}
+            
+            <button type="submit" class="btn-primary w-100" style="margin-top: 20px;">Kaydet ✅</button>
+        </form>
+        
+        <div class="auth-links">
+            <a href="{% url 'profil' %}">⬅ Profile Dön</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

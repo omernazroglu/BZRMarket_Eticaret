@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Yeni Ürün Ekle{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="glass-panel">
+        <h1>Yeni Ürün Ekle</h1>
+        <p class="subtitle">Vitrine yeni bir muadil ürün ekleyin.</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary w-100">Ürünü Kaydet ➕</button>
+        </form>
+        
+        <div class="auth-links">
+            <a href="{% url 'ana_sayfa' %}">⬅ Ana Sayfaya Dön</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
