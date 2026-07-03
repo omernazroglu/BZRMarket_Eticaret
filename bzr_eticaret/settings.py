@@ -11,7 +11,7 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
-
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,9 +25,18 @@ SECRET_KEY = 'django-insecure-_@^b!t&i2t0tz!9ywy+6qfqet4c4z7f1a2o7w)j75#9ep88poa
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
-
+ALLOWED_HOSTS = ['46.101.167.73', '127.0.0.1', 'localhost','46.101.167.73', 
+    '127.0.0.1', 
+    'localhost', 
+    'bzrmuadilmarket.com.tr', 
+    'www.bzrmuadilmarket.com.tr', 
+    'stok.bzrmuadilmarket.com.tr']
+CSRF_TRUSTED_ORIGINS = ['http://46.101.167.73', 'http://127.0.0.1', 'http://localhost','http://46.101.167.73', 
+    'http://127.0.0.1', 
+    'http://bzrmuadilmarket.com.tr', 
+    'http://www.bzrmuadilmarket.com.tr', 
+    'http://stok.bzrmuadilmarket.com.tr']
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 # Application definition
 
 INSTALLED_APPS = [
@@ -116,11 +125,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = '/var/www/BZRMarket_Eticaret/static/'
 STATICFILES_DIRS = [
-    BASE_DIR / "static",
+    BASE_DIR / "static", 
 ]
-
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
@@ -128,3 +137,5 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Kullanıcı giriş yaptıktan sonra ana sayfaya yönlendirilsin
 LOGIN_REDIRECT_URL = '/'
 
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

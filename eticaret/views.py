@@ -1,7 +1,7 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required # Sadece giriş yapanları denetler
 from django.contrib import messages
-from .models import Urun, Sepet, SepetUrunu,Siparis
+from .models import Urun, Sepet, SepetUrunu, Siparis, Kategori
 from django.contrib.auth.decorators import user_passes_test
 from .forms import UrunEklemeForm
 def ana_sayfa(request):
@@ -95,15 +95,50 @@ def admin_mi(user):
 @user_passes_test(admin_mi, login_url='/giris/')
 def urun_ekle(request):
     if request.method == 'POST':
-        form = UrunEklemeForm(request.POST)
+        form = UrunEklemeForm(request.POST, request.FILES)
         if form.is_valid():
-            form.save()
+            urun = form.save(commit=False)
+            yeni_kategori = form.cleaned_data.get('yeni_kategori')
+            if yeni_kategori:
+                kategori, created = Kategori.objects.get_or_create(isim=yeni_kategori)
+                urun.kategori = kategori
+            urun.save()
             messages.success(request, 'Yeni ürün vitrine başarıyla eklendi! 🎉')
             return redirect('ana_sayfa')
     else:
         form = UrunEklemeForm()
         
     return render(request, 'urun_ekle.html', {'form': form})
+
+
+@user_passes_test(admin_mi, login_url='/giris/')
+def urun_duzenle(request, id):
+    urun = get_object_or_404(Urun, id=id)
+    if request.method == 'POST':
+        form = UrunEklemeForm(request.POST, request.FILES, instance=urun)
+        if form.is_valid():
+            urun = form.save(commit=False)
+            yeni_kategori = form.cleaned_data.get('yeni_kategori')
+            if yeni_kategori:
+                kategori, created = Kategori.objects.get_or_create(isim=yeni_kategori)
+                urun.kategori = kategori
+            urun.save()
+            messages.success(request, f'"{urun.isim}" başarıyla güncellendi! ✅')
+            return redirect('urun_detay', id=urun.id)
+    else:
+        form = UrunEklemeForm(instance=urun)
+        
+    return render(request, 'urun_duzenle.html', {'form': form, 'urun': urun})
+
+
+@user_passes_test(admin_mi, login_url='/giris/')
+def urun_sil(request, id):
+    urun = get_object_or_404(Urun, id=id)
+    if request.method == 'POST':
+        isim = urun.isim
+        urun.delete()
+        messages.success(request, f'"{isim}" adlı ürün başarıyla silindi! 🗑️')
+    return redirect('ana_sayfa')
 
 
 @login_required(login_url='/giris/')

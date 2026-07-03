@@ -25,6 +25,14 @@ urlpatterns = [
     path('profil/guncelle/', hesaplar_views.profil_guncelle, name='profil_guncelle'),
     path('profil/adres-ekle/', hesaplar_views.adres_ekle, name='adres_ekle'),
     path('urun-ekle/', magaza_views.urun_ekle, name='urun_ekle'),
+    path('urun-duzenle/<int:id>/', magaza_views.urun_duzenle, name='urun_duzenle'),
+    path('urun-sil/<int:id>/', magaza_views.urun_sil, name='urun_sil'),
     # Mevcut rotalarının arasına ekle:
     path('odeme/<int:siparis_id>/', magaza_views.odeme_yap, name='odeme_yap'),
 ]
+
+from django.conf import settings
+from django.conf.urls.static import static
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

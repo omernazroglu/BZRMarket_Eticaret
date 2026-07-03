@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ urun.isim }} Düzenle{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="glass-panel">
+        <h1>Ürünü Düzenle</h1>
+        <p class="subtitle">{{ urun.isim }} bilgilerini güncelliyorsunuz.</p>
+        
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-primary w-100">Değişiklikleri Kaydet 💾</button>
+        </form>
+        
+        <div class="auth-links">
+            <a href="{% url 'urun_detay' urun.id %}">⬅ Ürün Detayına Dön</a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    var kategoriSelect = document.getElementById("id_kategori");
+    var yeniKategoriInput = document.getElementById("id_yeni_kategori");
+    
+    if (kategoriSelect && yeniKategoriInput) {
+        var option = document.createElement("option");
+        option.value = "new_cat";
+        option.text = "+ Yeni Kategori Ekle";
+        option.style.fontWeight = "bold";
+        kategoriSelect.appendChild(option);
+        
+        kategoriSelect.addEventListener("change", function() {
+            if (kategoriSelect.value === "new_cat") {
+                Swal.fire({
+                    title: 'Yeni Kategori',
+                    text: 'Lütfen eklenecek yeni kategorinin adını girin:',
+                    input: 'text',
+                    showCancelButton: true,
+                    confirmButtonText: 'Ekle',
+                    cancelButtonText: 'İptal',
+                    inputValidator: (value) => {
+                        if (!value || value.trim() === '') {
+                            return 'Kategori adı boş olamaz!'
+                        }
+                    }
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        var catName = result.value;
+                        yeniKategoriInput.value = catName.trim();
+                        var newOpt = document.createElement("option");
+                        newOpt.value = ""; 
+                        newOpt.text = catName.trim() + " (Yeni)";
+                        newOpt.selected = true;
+                        kategoriSelect.insertBefore(newOpt, option);
+                    } else {
+                        kategoriSelect.selectedIndex = 0;
+                        yeniKategoriInput.value = "";
+                    }
+                });
+            } else {
+                yeniKategoriInput.value = "";
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

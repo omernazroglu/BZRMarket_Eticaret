@@ -13,6 +13,7 @@ class Urun(models.Model):
     aciklama=models.TextField(max_length=500)
     fiyat=models.DecimalField(max_digits=10, decimal_places=2)
     kategori = models.ForeignKey(Kategori, on_delete=models.CASCADE)
+    fotograf = models.ImageField(upload_to='urunler/', null=True, blank=True)
     
 class Sepet(models.Model):
     # Her kullanıcının sadece bir tane aktif sepeti olur (OneToOneField)

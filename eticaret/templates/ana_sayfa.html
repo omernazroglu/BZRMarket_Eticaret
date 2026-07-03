@@ -17,7 +17,11 @@
     <div class="products-grid">
         {% for urun in urunler %}
         <div class="product-card">
-            <img src="https://picsum.photos/400/300?random={{ urun.id }}" alt="{{ urun.isim }}">
+            {% if urun.fotograf %}
+                <img src="{{ urun.fotograf.url }}" alt="{{ urun.isim }}">
+            {% else %}
+                <img src="https://picsum.photos/400/300?random={{ urun.id }}" alt="{{ urun.isim }}">
+            {% endif %}
             <div class="product-info">
                 <div class="product-category">{{ urun.kategori.isim }}</div>
                 <div class="product-name">{{ urun.isim }}</div>
@@ -29,6 +33,15 @@
                         <button class="btn-accent" style="width: 100%; padding: 10px; font-size: 14px; border: none; cursor: pointer;">🛒 Ekle</button>
                     </form>
                 </div>
+                {% if request.user.is_staff %}
+                <div style="margin-top: 10px; display: flex; gap: 10px;">
+                    <a href="{% url 'urun_duzenle' urun.id %}" class="btn-secondary" style="flex: 1; text-align: center; background-color: #ff9800; color: white; padding: 10px; border-radius: 5px; text-decoration: none; font-size: 14px;">✏️ Düzenle</a>
+                    <form action="{% url 'urun_sil' urun.id %}" method="POST" style="flex: 1; margin: 0; display: flex;" onsubmit="return confirmDelete(event, this)">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-secondary" style="width: 100%; text-align: center; background-color: #f44336; color: white; padding: 10px; border-radius: 5px; text-decoration: none; border: none; font-size: 14px; cursor: pointer;">🗑️ Sil</button>
+                    </form>
+                </div>
+                {% endif %}
             </div>
         </div>
         {% empty %}
@@ -36,4 +49,25 @@
         {% endfor %}
     </div>
 </div>
+
+<script>
+function confirmDelete(e, form) {
+    e.preventDefault(); 
+    Swal.fire({
+        title: 'Emin misiniz?',
+        text: "Bu ürünü silmek istediğinize emin misiniz? Bu işlem geri alınamaz!",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Evet, Sil!',
+        cancelButtonText: 'İptal'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            form.submit();
+        }
+    })
+    return false;
+}
+</script>
 {% endblock %}
